@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3b0715">
+<title>Manob &amp; Sushin | Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#e6bd75;--red:#78152d;--cream:#fff5e8}
+body{min-height:100vh;background:radial-gradient(ellipse at top,#681629,transparent 65%),linear-gradient(135deg,#16050c,#350914,#12050a);color:var(--cream);font-family:Poppins,sans-serif;overflow-x:hidden}
+#particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.particle{position:absolute;bottom:-30px;color:var(--gold);opacity:0;animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}20%{opacity:.7}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.screen{min-height:100svh;display:flex;justify-content:center;align-items:center;flex-direction:column;padding:25px 15px;text-align:center}
+.intro{transition:1s}.intro.hide{opacity:0;transform:scale(.6);pointer-events:none}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:5px;margin-bottom:30px}
+.intro h1{font-family:"Great Vibes",cursive;font-size:clamp(40px,9vw,65px);color:var(--gold);margin-bottom:10px}
+.intro p{font-size:12px;letter-spacing:3px;margin-bottom:50px}
+.envelope-wrap{width:min(310px,85vw);height:210px;position:relative;perspective:1000px;cursor:pointer;margin:auto}
+.envelope{width:100%;height:100%;position:relative;background:#a52740;box-shadow:0 20px 60px #0009;border-radius:5px}
+.envelope-body{position:absolute;inset:0;background:linear-gradient(145deg,#b9324c,#690d23);z-index:2;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.envelope-flap{position:absolute;inset:0;background:#d34b5f;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform 1s ease;z-index:4}
+.seal{position:absolute;z-index:5;top:76px;left:50%;transform:translateX(-50%);width:48px;height:48px;background:#d5a453;color:#711329;border-radius:50%;display:grid;place-items:center;font-size:24px;box-shadow:0 3px 12px #0006;transition:.5s}
+.envelope.open .envelope-flap{transform:rotateX(180deg);z-index:1}.envelope.open .seal{opacity:0}
+.open-btn{margin-top:40px;background:linear-gradient(135deg,#f0cf8c,#b47c32);color:#3b1019;border:0;border-radius:40px;padding:15px 34px;font:500 12px Poppins,sans-serif;letter-spacing:3px;cursor:pointer;box-shadow:0 5px 25px #d5a45344;transition:.3s}
+.open-btn:hover{transform:translateY(-4px);box-shadow:0 8px 30px #d5a45377}
+.invitation{display:none;width:min(440px,94vw);margin:30px auto;position:relative;opacity:0}
+.invitation.show{display:block;animation:cardReveal 1.7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes cardReveal{from{opacity:0;transform:translateY(120px) scale(.75) rotateX(15deg)}to{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}
+.card{background:radial-gradient(circle at top,#fffaf0,#f8e7d0);color:#641528;padding:42px 25px;border:7px double #b88a47;outline:1px solid #d8b16e;outline-offset:-14px;box-shadow:0 20px 70px #000a;position:relative;overflow:hidden}
+.card:before,.card:after{content:"❧";position:absolute;color:#c49b5d;font-size:45px}
+.card:before{top:8px;left:12px}.card:after{bottom:8px;right:12px;transform:rotate(180deg)}
+.top-flower{font-size:30px;color:#b78a4d;margin-bottom:10px}
+.invite-label{font-size:10px;letter-spacing:4px;color:#9b7040;margin:18px 0}
+.card h2{font-family:"Playfair Display",serif;font-size:30px;font-weight:400;color:#78172e}
+.card .intro-text{font-size:12px;line-height:2;margin:22px 0;color:#795b4d}
+.names{font-family:"Great Vibes",cursive;font-size:clamp(48px,12vw,64px);line-height:1.25;color:#82182e}
+.ampersand{font-family:"Great Vibes",cursive;font-size:38px;color:#bd9254;margin:3px 0}
+.divider{width:65%;height:1px;background:#c8a36a;margin:20px auto;position:relative}
+.divider:after{content:"✦";background:#fff5e8;color:#b78a4d;padding:0 10px;position:absolute;left:50%;transform:translateX(-50%);top:-11px}
+.details{margin:20px 0;line-height:2;font-size:13px;color:#6f3840}
+.details strong{display:block;color:#9d713b;font-size:10px;letter-spacing:3px;margin-top:12px}
+.venue{font-family:"Playfair Display",serif;font-size:18px;color:#78172e}
+.closing{font-family:"Great Vibes",cursive;font-size:29px;color:#9c6c3d;margin-top:22px}
+.rose{font-size:25px;margin-top:15px}
+.share-btn{display:block;margin:25px auto 5px;padding:13px 24px;background:#76172d;color:white;border:1px solid var(--gold);border-radius:30px;font-size:11px;letter-spacing:2px;cursor:pointer}
+@media(max-width:400px){.card{padding:35px 19px}.card h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="particles" aria-hidden="true"></div>
+<main class="screen">
+<section class="intro" id="intro">
+  <div class="eyebrow">A SPECIAL INVITATION</div>
+  <h1>Manob &amp; Sushin</h1>
+  <p>ARE GETTING MARRIED</p>
+  <div class="envelope-wrap" onclick="openInvitation()" role="button" tabindex="0" aria-label="Open wedding invitation" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openInvitation()}">
+    <div class="envelope" id="envelope">
+      <div class="envelope-body"></div><div class="envelope-flap"></div><div class="seal">♥</div>
+    </div>
+  </div>
+  <button class="open-btn" onclick="openInvitation()">✦ OPEN INVITATION ✦</button>
+  <p style="margin-top:22px;font-size:10px;color:#e6bd75;letter-spacing:2px">A LITTLE SURPRISE FOR YOU</p>
+</section>
+<section class="invitation" id="invitation" aria-label="Wedding invitation">
+  <div class="card">
+    <div class="top-flower">❀ ❧ ❀</div>
+    <p class="invite-label">TO OUR DEAR FRIENDS &amp; FAMILY</p>
+    <h2>Wedding Invitation</h2>
+    <div class="divider"></div>
+    <p class="intro-text">With the blessings of the Almighty and our beloved families,<br>we joyfully invite you to celebrate the beginning of our forever.</p>
+    <div class="names">Manob</div><div class="ampersand">&amp;</div><div class="names">Sushin</div>
+    <div class="divider"></div>
+    <p class="intro-text">Together with our families,<br>we request the pleasure of your presence on our special day.</p>
+    <div class="details">
+      <strong>THE WEDDING DATE</strong>12 December 2025
+      <strong>CELEBRATION TIME</strong>7:00 PM
+      <strong>VENUE</strong><div class="venue">Friends Convention Hall</div>
+    </div>
+    <div class="divider"></div>
+    <p class="closing">Your Presence Is Our Present</p>
+    <div class="rose">🌹 ❤️ 🌹</div>
+    <p class="invite-label">WITH LOVE, MANOB &amp; SUSHIN</p>
+  </div>
+  <button class="share-btn" onclick="shareInvite()">SHARE INVITATION ♥</button>
+</section>
+</main>
+<script>
+let opened=false;
+function openInvitation(){
+  if(opened)return;opened=true;
+  document.getElementById("envelope").classList.add("open");
+  const intro=document.getElementById("intro");
+  const invitation=document.getElementById("invitation");
+  setTimeout(()=>intro.classList.add("hide"),650);
+  setTimeout(()=>{intro.style.display="none";invitation.classList.add("show");},1250);
+}
+function createParticles(){
+  const container=document.getElementById("particles");
+  const symbols=["✦","✧","❀","♥","✿"];
+  for(let i=0;i<30;i++){
+    const p=document.createElement("span");p.className="particle";
+    p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    p.style.left=Math.random()*100+"%";
+    p.style.animationDuration=(6+Math.random()*9)+"s";
+    p.style.animationDelay=(Math.random()*10)+"s";
+    p.style.fontSize=(10+Math.random()*17)+"px";
+    container.appendChild(p);
+  }
+}
+async function shareInvite(){
+  const data={title:"Manob & Sushin - Wedding Invitation",text:"You are invited to celebrate the wedding of Manob & Sushin! ❤️"};
+  if(navigator.share){try{await navigator.share(data)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);alert("Invitation link copied!")}catch(e){alert("Copy this page's URL from your browser to share it.")}}
+}
+createParticles();
+</script>
+</body>
+</html>
